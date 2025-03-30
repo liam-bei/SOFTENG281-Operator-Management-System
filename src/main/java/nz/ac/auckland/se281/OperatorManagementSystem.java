@@ -12,7 +12,10 @@ public class OperatorManagementSystem {
   }
 
   public void searchOperators(String keyword) {
-    if (operators.size() == 0) {
+    int size = operators.size();
+    String sizeString = Integer.toString(size);
+
+    if (size == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
     } else if (operators.size() == 1) {
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
@@ -21,7 +24,7 @@ public class OperatorManagementSystem {
             op.getName(), op.getId(), (op.getLocation()).getFullName());
       }
     } else {
-      MessageCli.OPERATORS_FOUND.printMessage("are", "1", "", ":");
+      MessageCli.OPERATORS_FOUND.printMessage("are", sizeString, "s", ":");
       for (Operator op : operators) {
         MessageCli.OPERATOR_ENTRY.printMessage(
             op.getName(), op.getId(), (op.getLocation()).getFullName());
