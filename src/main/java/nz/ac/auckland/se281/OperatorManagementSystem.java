@@ -1,31 +1,40 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
+  private ArrayList<Operator> operators;
 
   // Do not change the parameters of the constructor
-  public OperatorManagementSystem() {}
+  public OperatorManagementSystem() {
+    operators = new ArrayList<>();
+  }
 
   public void searchOperators(String keyword) {
     MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
   }
 
   public void createOperator(String operatorName, String location) {
-    // getting operator location full name
+    // finding the location from the input
     Location foundLocation = Location.fromString(location);
-    String locationFullName = foundLocation.getFullName();
 
-    // getting operator abbreviation
-    String[] words = operatorName.split(" ");
-    String operatorAbbreviation = "";
-    for (String word : words) {
-      operatorAbbreviation = operatorAbbreviation + word.charAt(0);
+    // checking how many operators already exist in this location
+    int operatorNumber = 1;
+    for (Operator op : operators) {
+      if (op.getLocation() == foundLocation) {
+        operatorNumber += 1;
+      }
     }
-    operatorAbbreviation = operatorAbbreviation.toUpperCase();
+    // creating the new operator
+    Operator newOperator = new Operator(operatorName, foundLocation, operatorNumber);
+    operators.add(newOperator);
+
+    // getting the operator id
+    String operatorId = newOperator.getId();
 
     // printing the successfully created message
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorAbbreviation, locationFullName);
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, foundLocation.getFullName());
   }
 
   public void viewActivities(String operatorId) {
