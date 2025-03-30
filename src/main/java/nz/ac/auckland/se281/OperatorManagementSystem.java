@@ -12,7 +12,21 @@ public class OperatorManagementSystem {
   }
 
   public void searchOperators(String keyword) {
-    MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    if (operators.size() == 0) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    } else if (operators.size() == 1) {
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      for (Operator op : operators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(
+            op.getName(), op.getId(), (op.getLocation()).getFullName());
+      }
+    } else {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "1", "", ":");
+      for (Operator op : operators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(
+            op.getName(), op.getId(), (op.getLocation()).getFullName());
+      }
+    }
   }
 
   public void createOperator(String operatorName, String location) {
