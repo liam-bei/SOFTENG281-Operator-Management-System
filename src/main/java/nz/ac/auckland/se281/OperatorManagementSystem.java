@@ -12,9 +12,20 @@ public class OperatorManagementSystem {
   }
 
   public void createOperator(String operatorName, String location) {
+    // getting operator location full name
     Location foundLocation = Location.fromString(location);
     String locationFullName = foundLocation.getFullName();
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, "something", locationFullName);
+
+    // getting operator abbreviation
+    String[] words = operatorName.split(" ");
+    String operatorAbbreviation = "";
+    for (String word : words) {
+      operatorAbbreviation = operatorAbbreviation + word.charAt(0);
+    }
+    operatorAbbreviation = operatorAbbreviation.toUpperCase();
+
+    // printing the successfully created message
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorAbbreviation, locationFullName);
   }
 
   public void viewActivities(String operatorId) {
