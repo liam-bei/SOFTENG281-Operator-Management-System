@@ -12,20 +12,36 @@ public class OperatorManagementSystem {
   }
 
   public void searchOperators(String keyword) {
-    int size = operators.size();
+
+    ArrayList<Operator> searchResults = new ArrayList<>();
+    keyword = keyword.toLowerCase();
+    keyword = keyword.strip();
+    if (keyword.equals("*")) {
+      searchResults = operators;
+    } else {
+      for (Operator op : operators) {
+        if (op.getLocation().getNameTeReo().toLowerCase().strip().contains(keyword)) {
+          searchResults.add(op);
+        } else if (op.getLocation().getNameEnglish().toLowerCase().strip().contains(keyword)) {
+          searchResults.add(op);
+        }
+      }
+    }
+
+    int size = searchResults.size();
     String sizeString = Integer.toString(size);
 
     if (size == 0) {
       MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-    } else if (operators.size() == 1) {
+    } else if (searchResults.size() == 1) {
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-      for (Operator op : operators) {
+      for (Operator op : searchResults) {
         MessageCli.OPERATOR_ENTRY.printMessage(
             op.getName(), op.getId(), (op.getLocation()).getFullName());
       }
     } else {
       MessageCli.OPERATORS_FOUND.printMessage("are", sizeString, "s", ":");
-      for (Operator op : operators) {
+      for (Operator op : searchResults) {
         MessageCli.OPERATOR_ENTRY.printMessage(
             op.getName(), op.getId(), (op.getLocation()).getFullName());
       }
