@@ -32,6 +32,14 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     // finding the location from the input
     Location foundLocation = Location.fromString(location);
+    // checking that operator doesnt already exist
+    for (Operator op : operators) {
+      if (op.getName().equals(operatorName) && op.getLocation().equals(foundLocation)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+            operatorName, foundLocation.getFullName());
+        return;
+      }
+    }
 
     // checking how many operators already exist in this location
     int operatorNumber = 1;
