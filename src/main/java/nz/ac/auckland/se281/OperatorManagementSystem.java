@@ -65,6 +65,7 @@ public class OperatorManagementSystem {
       return;
     }
     // checking operatorName is valid
+    operatorName = operatorName.strip();
     if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
       return;
