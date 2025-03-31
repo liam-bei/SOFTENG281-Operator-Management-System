@@ -24,6 +24,14 @@ public class OperatorManagementSystem {
           searchResults.add(op);
         } else if (op.getLocation().getNameEnglish().toLowerCase().strip().contains(keyword)) {
           searchResults.add(op);
+        } else if (op.getLocation()
+            .getLocationAbbreviation()
+            .toLowerCase()
+            .strip()
+            .contains(keyword)) {
+          searchResults.add(op);
+        } else if (op.getName().toLowerCase().strip().contains(keyword)) {
+          searchResults.add(op);
         }
       }
     }
