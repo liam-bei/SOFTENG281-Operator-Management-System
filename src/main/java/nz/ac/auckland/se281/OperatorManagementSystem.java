@@ -59,6 +59,10 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     // finding the location from the input
     Location foundLocation = Location.fromString(location);
+    if (foundLocation == null) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      return;
+    }
     // checking that operator doesnt already exist
     for (Operator op : operators) {
       if (op.getName().equals(operatorName) && op.getLocation().equals(foundLocation)) {
