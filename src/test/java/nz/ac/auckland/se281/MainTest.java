@@ -1155,6 +1155,14 @@ public class MainTest {
       assertDoesNotContain("There is", true);
       assertDoesNotContain("There are 14", true);
     }
+
+    @Test
+    public void T1_14_create_operator_invalid_name_with_trailing_spaces() throws Exception {
+      runCommands(CREATE_OPERATOR, "'  Hi  '", "'Auckland'", EXIT);
+
+      assertContains("Operator not created: 'Hi' is not a valid operator name.");
+      assertDoesNotContain("Successfully created operator");
+    }
   }
 
   private static final Object[] CREATE_14_OPERATORS =
