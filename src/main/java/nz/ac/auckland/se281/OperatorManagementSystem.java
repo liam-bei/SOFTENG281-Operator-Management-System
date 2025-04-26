@@ -151,7 +151,15 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
+    ArrayList<Activity> searchResults = new ArrayList<>();
+    if (keyword.equals("*")) {
+      for (Operator op : operators) {
+        searchResults.addAll(op.getActivities());
+      }
+    }
+    if (searchResults.size() == 0) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
