@@ -100,6 +100,7 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     for (Operator op : operators) {
       if (op.getId().equals(operatorId)) {
+        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
       } else {
         MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
