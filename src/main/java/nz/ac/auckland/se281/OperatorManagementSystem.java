@@ -100,8 +100,25 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     for (Operator op : operators) {
       if (op.getId().equals(operatorId)) {
-        MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
-        return;
+        if (op.getActivities().size() == 1) {
+          MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+          for (Activity activity : op.getActivities()) {
+            MessageCli.ACTIVITY_ENTRY.printMessage(
+                activity.getName(), activity.getId(), activity.getType().toString(), op.getName());
+          }
+          return;
+        } else if (op.getActivities().size() > 1) {
+          MessageCli.ACTIVITIES_FOUND.printMessage(
+              "are", Integer.toString(op.getActivities().size()), "ies", ":");
+          for (Activity activity : op.getActivities()) {
+            MessageCli.ACTIVITY_ENTRY.printMessage(
+                activity.getName(), activity.getId(), activity.getType().toString(), op.getName());
+          }
+          return;
+        } else {
+          MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+          return;
+        }
       }
     }
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
