@@ -98,7 +98,15 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    for (Operator op : operators) {
+      if (op.getId().equals(operatorId)) {
+        return;
+      } else {
+        MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+        return;
+      }
+    }
+    MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
