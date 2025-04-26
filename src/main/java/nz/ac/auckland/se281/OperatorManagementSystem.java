@@ -160,6 +160,28 @@ public class OperatorManagementSystem {
     if (searchResults.size() == 0) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
     }
+    if (searchResults.size() == 1) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      for (Activity activity : searchResults) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+            activity.getName(),
+            activity.getId(),
+            activity.getType().toString(),
+            activity.getOperator().getName());
+      }
+      return;
+    } else if (searchResults.size() > 1) {
+      MessageCli.ACTIVITIES_FOUND.printMessage(
+          "are", Integer.toString(searchResults.size()), "ies", ":");
+      for (Activity activity : searchResults) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+            activity.getName(),
+            activity.getId(),
+            activity.getType().toString(),
+            activity.getOperator().getName());
+      }
+      return;
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
