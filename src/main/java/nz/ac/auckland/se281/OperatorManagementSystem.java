@@ -102,9 +102,6 @@ public class OperatorManagementSystem {
       if (op.getId().equals(operatorId)) {
         MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
         return;
-      } else {
-        MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
-        return;
       }
     }
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
@@ -120,13 +117,20 @@ public class OperatorManagementSystem {
     for (Operator op : operators) {
       if (op.getId().equals(operatorId)) {
         operator = op;
-        return;
+        break;
       }
     }
     if (operator == null) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
       return;
     }
+    Activity newActivity = new Activity(activityName, operator, activityType);
+    MessageCli.ACTIVITY_CREATED.printMessage(
+        newActivity.getName(),
+        newActivity.getId(),
+        newActivity.getType().toString(),
+        operator.getName());
+    operator.addActivity(newActivity);
   }
 
   public void searchActivities(String keyword) {
