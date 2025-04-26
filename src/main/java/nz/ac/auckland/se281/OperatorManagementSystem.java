@@ -111,7 +111,22 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+    Operator operator = null;
+    activityName = activityName.strip();
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
+    for (Operator op : operators) {
+      if (op.getId().equals(operatorId)) {
+        operator = op;
+        return;
+      }
+    }
+    if (operator == null) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    }
   }
 
   public void searchActivities(String keyword) {
