@@ -156,6 +156,27 @@ public class OperatorManagementSystem {
       for (Operator op : operators) {
         searchResults.addAll(op.getActivities());
       }
+    } else {
+      keyword = keyword.toLowerCase().strip();
+      for (Operator op : operators) {
+        for (Activity activity : op.getActivities()) {
+          if (activity.getName().toLowerCase().contains(keyword)) {
+            searchResults.add(activity);
+          } else if (activity.getType().toString().toLowerCase().contains(keyword)) {
+            searchResults.add(activity);
+          } else if (activity.getOperator().getLocation().getNameEnglish().contains(keyword)) {
+            searchResults.add(activity);
+          } else if (activity.getOperator().getLocation().getNameTeReo().contains(keyword)) {
+            searchResults.add(activity);
+          } else if (activity
+              .getOperator()
+              .getLocation()
+              .getLocationAbbreviation()
+              .contains(keyword)) {
+            searchResults.add(activity);
+          }
+        }
+      }
     }
     if (searchResults.size() == 0) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
