@@ -164,14 +164,25 @@ public class OperatorManagementSystem {
             searchResults.add(activity);
           } else if (activity.getType().toString().toLowerCase().contains(keyword)) {
             searchResults.add(activity);
-          } else if (activity.getOperator().getLocation().getNameEnglish().contains(keyword)) {
+          } else if (activity
+              .getOperator()
+              .getLocation()
+              .getNameEnglish()
+              .toLowerCase()
+              .contains(keyword)) {
             searchResults.add(activity);
-          } else if (activity.getOperator().getLocation().getNameTeReo().contains(keyword)) {
+          } else if (activity
+              .getOperator()
+              .getLocation()
+              .getNameTeReo()
+              .toLowerCase()
+              .contains(keyword)) {
             searchResults.add(activity);
           } else if (activity
               .getOperator()
               .getLocation()
               .getLocationAbbreviation()
+              .toLowerCase()
               .contains(keyword)) {
             searchResults.add(activity);
           }
