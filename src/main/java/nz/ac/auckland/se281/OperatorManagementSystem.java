@@ -422,6 +422,8 @@ public class OperatorManagementSystem {
   }
 
   public void displayTopActivities() {
-    // TODO implement
+    for (Location loc : Location.values()) {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(loc.getFullName());
+    }
   }
 }
