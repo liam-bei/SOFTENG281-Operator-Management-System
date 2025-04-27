@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
 public abstract class Review {
   protected String name;
   protected int rating;
@@ -67,5 +69,11 @@ public abstract class Review {
 
   public void setResponse(String response) {
     this.comment = response;
+  }
+
+  public void addImage(String image) {}
+
+  public ArrayList<String> getImages() {
+    return null;
   }
 }

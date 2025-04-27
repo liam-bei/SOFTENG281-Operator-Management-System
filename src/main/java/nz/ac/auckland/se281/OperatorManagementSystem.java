@@ -340,9 +340,17 @@ public class OperatorManagementSystem {
               if (review.isRecommended()) {
                 MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
               }
-            }
+              if (review.getImages().size() > 0) {
+                String images = "";
+                for (String image : review.getImages()) {
+                  images += image + ",";
+                }
+                images = images.substring(0, images.length() - 1);
+                MessageCli.REVIEW_ENTRY_IMAGES.printMessage(images);
+              }
 
-            return;
+              return;
+            }
           }
         }
       }
@@ -393,7 +401,24 @@ public class OperatorManagementSystem {
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        for (Review review : act.getReviews()) {
+          if (review.getId().equals(reviewId)) {
+            if (review instanceof ExpertReview) {
+              review.addImage(imageName);
+              MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
+              return;
+            } else {
+              MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+              return;
+            }
+          }
+        }
+      }
+    }
+    // if the review is not found, print an error message
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void displayTopActivities() {

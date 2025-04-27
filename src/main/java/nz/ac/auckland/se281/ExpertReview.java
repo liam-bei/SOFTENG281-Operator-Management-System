@@ -18,4 +18,12 @@ public class ExpertReview extends Review {
   public boolean isRecommended() {
     return this.recommend;
   }
+
+  public void addImage(String image) {
+    this.images.add(image);
+  }
+
+  public ArrayList<String> getImages() {
+    return this.images;
+  }
 }
