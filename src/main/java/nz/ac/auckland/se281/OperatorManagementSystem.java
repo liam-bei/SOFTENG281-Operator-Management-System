@@ -13,12 +13,15 @@ public class OperatorManagementSystem {
 
   public void searchOperators(String keyword) {
 
+    // create an array list to store operators that match the keyword
     ArrayList<Operator> searchResults = new ArrayList<>();
     keyword = keyword.toLowerCase();
     keyword = keyword.strip();
+    // the keyword "*" means all operators
     if (keyword.equals("*")) {
       searchResults = operators;
-    } else {
+    } else { // if the keyword is not "*", search for the keyword in operator names and locations
+      // (not case sensitive)
       for (Operator op : operators) {
         if (op.getLocation().getNameTeReo().toLowerCase().strip().contains(keyword)) {
           searchResults.add(op);
@@ -98,16 +101,18 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    for (Operator op : operators) {
+    for (Operator op : operators) { // loop through all operators to find the one with the given id
       if (op.getId().equals(operatorId)) {
-        if (op.getActivities().size() == 1) {
+        if (op.getActivities().size()
+            == 1) { // if there is only one activity, print it out with correct formatting
           MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
           for (Activity activity : op.getActivities()) {
             MessageCli.ACTIVITY_ENTRY.printMessage(
                 activity.getName(), activity.getId(), activity.getType().toString(), op.getName());
           }
           return;
-        } else if (op.getActivities().size() > 1) {
+        } else if (op.getActivities().size()
+            > 1) { // if there is more than one activity, print them out with correct formatting
           MessageCli.ACTIVITIES_FOUND.printMessage(
               "are", Integer.toString(op.getActivities().size()), "ies", ":");
           for (Activity activity : op.getActivities()) {
@@ -115,32 +120,38 @@ public class OperatorManagementSystem {
                 activity.getName(), activity.getId(), activity.getType().toString(), op.getName());
           }
           return;
-        } else {
+        } else { // if there are no activities, print out the message with correct formatting
           MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
           return;
         }
       }
     }
+    // if the operator id is not found, print an error message
     MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
     Operator operator = null;
     activityName = activityName.strip();
+    // activity name must be at least 3 characters long
     if (activityName.length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
     }
+    // find the operator with the given id
     for (Operator op : operators) {
       if (op.getId().equals(operatorId)) {
         operator = op;
         break;
       }
     }
+    // if the operator is not found, print an error message
     if (operator == null) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
       return;
     }
+    // create the new activity, print the success message, and add it to the operator's list of
+    // activities
     Activity newActivity = new Activity(activityName, operator, activityType);
     MessageCli.ACTIVITY_CREATED.printMessage(
         newActivity.getName(),
@@ -151,12 +162,15 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
+    // create an array list to store activities that match the keyword
     ArrayList<Activity> searchResults = new ArrayList<>();
-    if (keyword.equals("*")) {
+    if (keyword.equals("*")) { // if the keyword is "*", add all activities to the search results
       for (Operator op : operators) {
         searchResults.addAll(op.getActivities());
       }
-    } else {
+    } else { // if the keyword is not "*", search for the keyword in activity names, types, and
+      // locations
+      // (not case sensitive)
       keyword = keyword.toLowerCase().strip();
       for (Operator op : operators) {
         for (Activity activity : op.getActivities()) {
@@ -189,6 +203,7 @@ public class OperatorManagementSystem {
         }
       }
     }
+    // print the number of activities found and their details in the correct format
     if (searchResults.size() == 0) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
     }
