@@ -244,7 +244,23 @@ public class OperatorManagementSystem {
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
+
+    Activity activity = null;
+
+    ArrayList<Review> searchResults = new ArrayList<>();
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        if (act.getId().equals(activityId)) {
+          activity = act;
+          searchResults = act.getReviews();
+          break;
+        }
+      }
+    }
+
+    if (searchResults.size() == 0) {
+      MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", activity.getName());
+    }
   }
 
   public void endorseReview(String reviewId) {
