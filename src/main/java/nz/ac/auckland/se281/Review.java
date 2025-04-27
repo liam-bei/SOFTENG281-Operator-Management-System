@@ -43,4 +43,8 @@ public abstract class Review {
   public String getEmail() {
     return "-";
   }
+
+  public boolean isRecommended() {
+    return false;
+  }
 }

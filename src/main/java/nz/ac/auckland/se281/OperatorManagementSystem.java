@@ -324,6 +324,10 @@ public class OperatorManagementSystem {
                   "Expert",
                   review.getId(),
                   review.getName());
+              MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(review.getComment());
+              if (review.isRecommended()) {
+                MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+              }
             }
 
             return;

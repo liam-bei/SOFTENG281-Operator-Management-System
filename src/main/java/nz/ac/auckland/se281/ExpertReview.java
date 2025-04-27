@@ -14,4 +14,8 @@ public class ExpertReview extends Review {
       this.recommend = false;
     }
   }
+
+  public boolean isRecommended() {
+    return this.recommend;
+  }
 }
