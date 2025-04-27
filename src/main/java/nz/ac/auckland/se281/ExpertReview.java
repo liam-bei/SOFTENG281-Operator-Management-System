@@ -7,7 +7,7 @@ public class ExpertReview extends Review {
   private ArrayList<String> images = new ArrayList<>();
 
   public ExpertReview(Activity activity, String[] options) {
-    super(activity, options);
+    super(activity, options, 0);
     if (options[3].equals("y")) {
       this.recommend = true;
     } else {

@@ -6,7 +6,7 @@ public class PrivateReview extends Review {
   public String response = "-";
 
   public PrivateReview(Activity activity, String[] options) {
-    super(activity, options);
+    super(activity, options, 1);
     this.email = options[1];
     if (options[4].equals("y")) {
       this.resolved = false;

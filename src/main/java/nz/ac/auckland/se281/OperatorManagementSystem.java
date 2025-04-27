@@ -247,11 +247,33 @@ public class OperatorManagementSystem {
   }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        if (act.getId().equals(activityId)) {
+          PrivateReview newPrivateReview = new PrivateReview(act, options);
+          act.addReview(newPrivateReview);
+          MessageCli.REVIEW_ADDED.printMessage("Private", newPrivateReview.getId(), act.getName());
+          return;
+        }
+      }
+    }
+    // if the activity is not found, print an error message
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        if (act.getId().equals(activityId)) {
+          ExpertReview newExpertReview = new ExpertReview(act, options);
+          act.addReview(newExpertReview);
+          MessageCli.REVIEW_ADDED.printMessage("Expert", newExpertReview.getId(), act.getName());
+          return;
+        }
+      }
+    }
+    // if the activity is not found, print an error message
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void displayReviews(String activityId) {

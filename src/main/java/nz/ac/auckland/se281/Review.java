@@ -7,10 +7,10 @@ public abstract class Review {
   protected String id;
   protected Activity activity;
 
-  public Review(Activity inputActivity, String[] options) {
+  public Review(Activity inputActivity, String[] options, int offset) {
     this.name = options[0];
-    this.rating = Integer.parseInt(options[2]);
-    this.comment = options[3];
+    this.rating = Integer.parseInt(options[1 + offset]);
+    this.comment = options[2 + offset];
     this.activity = inputActivity;
     this.id = inputActivity.getId() + "-" + Integer.toString(inputActivity.getReviews().size() + 1);
   }

@@ -5,7 +5,7 @@ public class PublicReview extends Review {
   private boolean anonymous;
 
   public PublicReview(Activity activity, String[] options) {
-    super(activity, options);
+    super(activity, options, 1);
     if (options[1].equals("y")) {
       this.anonymous = true;
     } else {
