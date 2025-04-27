@@ -355,6 +355,8 @@ public class OperatorManagementSystem {
         }
       }
     }
+    // if the activity is not found, print an error message
+    MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
   }
 
   public void endorseReview(String reviewId) {
@@ -433,7 +435,11 @@ public class OperatorManagementSystem {
           double averageRating = 0;
           if (act.getReviews().size() > 0) {
             for (Review review : act.getReviews()) {
-              averageRating += review.getRating();
+              if (review instanceof PublicReview) {
+                averageRating += review.getRating();
+              } else if (review instanceof ExpertReview) {
+                averageRating += review.getRating();
+              }
             }
             averageRating /= act.getReviews().size();
           }
