@@ -296,12 +296,21 @@ public class OperatorManagementSystem {
           }
           for (Review review : searchResults) {
             if (review instanceof PublicReview) {
-              MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-                  Integer.toString(review.getRating()),
-                  "5",
-                  "Public",
-                  review.getId(),
-                  review.getName());
+              if (review.isAnonymous()) {
+                MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+                    Integer.toString(review.getRating()),
+                    "5",
+                    "Public",
+                    review.getId(),
+                    "Anonymous");
+              } else {
+                MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+                    Integer.toString(review.getRating()),
+                    "5",
+                    "Public",
+                    review.getId(),
+                    review.getName());
+              }
               MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(review.getComment());
             } else if (review instanceof PrivateReview) {
               MessageCli.REVIEW_ENTRY_HEADER.printMessage(

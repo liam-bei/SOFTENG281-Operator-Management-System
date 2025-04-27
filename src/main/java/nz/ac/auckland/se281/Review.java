@@ -10,6 +10,11 @@ public abstract class Review {
   public Review(Activity inputActivity, String[] options, int offset) {
     this.name = options[0];
     this.rating = Integer.parseInt(options[1 + offset]);
+    if (this.rating < 1) {
+      this.rating = 1;
+    } else if (this.rating > 5) {
+      this.rating = 5;
+    }
     this.comment = options[2 + offset];
     this.activity = inputActivity;
     this.id =
@@ -45,6 +50,10 @@ public abstract class Review {
   }
 
   public boolean isRecommended() {
+    return false;
+  }
+
+  public boolean isAnonymous() {
     return false;
   }
 }

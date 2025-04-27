@@ -12,4 +12,8 @@ public class PublicReview extends Review {
       this.anonymous = false;
     }
   }
+
+  public boolean isAnonymous() {
+    return this.anonymous;
+  }
 }
