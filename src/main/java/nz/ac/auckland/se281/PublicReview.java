@@ -16,4 +16,12 @@ public class PublicReview extends Review {
   public boolean isAnonymous() {
     return this.anonymous;
   }
+
+  public boolean isEndorsed() {
+    return this.endorsed;
+  }
+
+  public void setEndorsed() {
+    this.endorsed = true;
+  }
 }

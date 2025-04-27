@@ -56,4 +56,10 @@ public abstract class Review {
   public boolean isAnonymous() {
     return false;
   }
+
+  public boolean isEndorsed() {
+    return false;
+  }
+
+  public void setEndorsed() {}
 }

@@ -312,6 +312,9 @@ public class OperatorManagementSystem {
                     review.getName());
               }
               MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(review.getComment());
+              if (review.isEndorsed()) {
+                MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+              }
             } else if (review instanceof PrivateReview) {
               MessageCli.REVIEW_ENTRY_HEADER.printMessage(
                   Integer.toString(review.getRating()),
@@ -347,7 +350,24 @@ public class OperatorManagementSystem {
   }
 
   public void endorseReview(String reviewId) {
-    // TODO implement
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        for (Review review : act.getReviews()) {
+          if (review.getId().equals(reviewId)) {
+            if (review instanceof PublicReview) {
+              review.setEndorsed();
+              MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
+              return;
+            } else {
+              MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+              return;
+            }
+          }
+        }
+      }
+    }
+    // if the review is not found, print an error message
+    MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
   }
 
   public void resolveReview(String reviewId, String response) {
