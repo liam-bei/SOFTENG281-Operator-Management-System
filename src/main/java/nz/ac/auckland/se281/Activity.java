@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 import nz.ac.auckland.se281.Types.ActivityType;
 
 public class Activity {
@@ -7,6 +8,7 @@ public class Activity {
   private String id;
   private Operator operator;
   private ActivityType type;
+  private ArrayList<Review> reviews = new ArrayList<>();
 
   public Activity(String inputName, Operator inputOperator, String inputType) {
     this.name = inputName;
@@ -39,5 +41,9 @@ public class Activity {
 
   public ActivityType getType() {
     return this.type;
+  }
+
+  public ArrayList<Review> getReviews() {
+    return this.reviews;
   }
 }
