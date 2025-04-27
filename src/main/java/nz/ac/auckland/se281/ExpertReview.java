@@ -1,0 +1,17 @@
+package nz.ac.auckland.se281;
+
+import java.util.ArrayList;
+
+public class ExpertReview extends Review {
+  private boolean recommend;
+  private ArrayList<String> images = new ArrayList<>();
+
+  public ExpertReview(Activity activity, String[] options) {
+    super(activity, options);
+    if (options[3].equals("y")) {
+      this.recommend = true;
+    } else {
+      this.recommend = false;
+    }
+  }
+}
