@@ -14,4 +14,8 @@ public abstract class Review {
     this.activity = inputActivity;
     this.id = inputActivity.getId() + "-" + Integer.toString(inputActivity.getReviews().size() + 1);
   }
+
+  public String getId() {
+    return this.id;
+  }
 }

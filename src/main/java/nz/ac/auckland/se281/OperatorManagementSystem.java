@@ -232,7 +232,18 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    for (Operator op : operators) {
+      for (Activity act : op.getActivities()) {
+        if (act.getId().equals(activityId)) {
+          PublicReview newPublicReview = new PublicReview(act, options);
+          act.addReview(newPublicReview);
+          MessageCli.REVIEW_ADDED.printMessage("Public", newPublicReview.getId(), act.getName());
+          return;
+        }
+      }
+    }
+    // if the activity is not found, print an error message
+    MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
   }
 
   public void addPrivateReview(String activityId, String[] options) {
