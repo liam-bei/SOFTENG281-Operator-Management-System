@@ -12,7 +12,8 @@ public abstract class Review {
     this.rating = Integer.parseInt(options[1 + offset]);
     this.comment = options[2 + offset];
     this.activity = inputActivity;
-    this.id = inputActivity.getId() + "-" + Integer.toString(inputActivity.getReviews().size() + 1);
+    this.id =
+        inputActivity.getId() + "-R" + Integer.toString(inputActivity.getReviews().size() + 1);
   }
 
   public String getId() {
