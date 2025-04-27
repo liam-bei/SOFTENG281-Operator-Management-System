@@ -1,9 +1,17 @@
 package nz.ac.auckland.se281;
 
 public abstract class Review {
-  private String name;
-  private int rating;
-  private String comment;
-  private String id;
-  private Activity activity;
+  protected String name;
+  protected int rating;
+  protected String comment;
+  protected String id;
+  protected Activity activity;
+
+  public Review(Activity inputActivity, String[] options) {
+    this.name = options[0];
+    this.rating = Integer.parseInt(options[2]);
+    this.comment = options[3];
+    this.activity = inputActivity;
+    this.id = inputActivity.getId() + "-" + Integer.toString(inputActivity.getReviews().size() + 1);
+  }
 }

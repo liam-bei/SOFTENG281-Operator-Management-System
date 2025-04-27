@@ -1,0 +1,15 @@
+package nz.ac.auckland.se281;
+
+public class PublicReview extends Review {
+  private boolean endorsed = false;
+  private boolean anonymous;
+
+  public PublicReview(Activity activity, String[] options) {
+    super(activity, options);
+    if (options[1].equals("y")) {
+      this.anonymous = true;
+    } else {
+      this.anonymous = false;
+    }
+  }
+}
