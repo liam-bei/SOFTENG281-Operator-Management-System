@@ -19,4 +19,16 @@ public abstract class Review {
   public String getId() {
     return this.id;
   }
+
+  public String getName() {
+    return this.name;
+  }
+
+  public int getRating() {
+    return this.rating;
+  }
+
+  public String getComment() {
+    return this.comment;
+  }
 }

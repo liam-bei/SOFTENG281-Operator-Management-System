@@ -277,8 +277,7 @@ public class OperatorManagementSystem {
   }
 
   public void displayReviews(String activityId) {
-
-    Activity activity = null;
+    Activity activity;
 
     ArrayList<Review> searchResults = new ArrayList<>();
     for (Operator op : operators) {
@@ -286,13 +285,44 @@ public class OperatorManagementSystem {
         if (act.getId().equals(activityId)) {
           activity = act;
           searchResults = act.getReviews();
-          break;
+          if (searchResults.size() == 0) {
+            MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", activity.getName());
+            return;
+          } else if (searchResults.size() == 1) {
+            MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", activity.getName());
+          } else {
+            MessageCli.REVIEWS_FOUND.printMessage(
+                "are", Integer.toString(searchResults.size()), "s", activity.getName());
+          }
+          for (Review review : searchResults) {
+            if (review instanceof PublicReview) {
+              MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+                  Integer.toString(review.getRating()),
+                  "5",
+                  "Public",
+                  review.getId(),
+                  review.getName());
+              MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(review.getComment());
+            } else if (review instanceof PrivateReview) {
+              MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+                  Integer.toString(review.getRating()),
+                  "5",
+                  "Private",
+                  review.getId(),
+                  review.getName());
+            } else if (review instanceof ExpertReview) {
+              MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+                  Integer.toString(review.getRating()),
+                  "5",
+                  "Expert",
+                  review.getId(),
+                  review.getName());
+            }
+
+            return;
+          }
         }
       }
-    }
-
-    if (searchResults.size() == 0) {
-      MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", activity.getName());
     }
   }
 

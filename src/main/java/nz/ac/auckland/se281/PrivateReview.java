@@ -14,4 +14,16 @@ public class PrivateReview extends Review {
       this.resolved = true;
     }
   }
+
+  public String getEmail() {
+    return this.email;
+  }
+
+  public boolean isResolved() {
+    return this.resolved;
+  }
+
+  public String getResponse() {
+    return this.response;
+  }
 }
