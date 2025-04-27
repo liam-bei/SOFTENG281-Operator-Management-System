@@ -26,4 +26,12 @@ public class PrivateReview extends Review {
   public String getResponse() {
     return this.response;
   }
+
+  public void setResponse(String response) {
+    this.response = response;
+  }
+
+  public void setResolved() {
+    this.resolved = true;
+  }
 }

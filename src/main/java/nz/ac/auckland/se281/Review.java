@@ -62,4 +62,10 @@ public abstract class Review {
   }
 
   public void setEndorsed() {}
+
+  public void setResolved() {}
+
+  public void setResponse(String response) {
+    this.comment = response;
+  }
 }
