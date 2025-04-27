@@ -31,4 +31,16 @@ public abstract class Review {
   public String getComment() {
     return this.comment;
   }
+
+  public boolean isResolved() {
+    return false;
+  }
+
+  public String getResponse() {
+    return "-";
+  }
+
+  public String getEmail() {
+    return "-";
+  }
 }

@@ -310,6 +310,13 @@ public class OperatorManagementSystem {
                   "Private",
                   review.getId(),
                   review.getName());
+              MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(review.getComment());
+              if (review.isResolved()) {
+                MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(review.getResponse());
+              } else {
+                MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(review.getEmail());
+              }
+
             } else if (review instanceof ExpertReview) {
               MessageCli.REVIEW_ENTRY_HEADER.printMessage(
                   Integer.toString(review.getRating()),
