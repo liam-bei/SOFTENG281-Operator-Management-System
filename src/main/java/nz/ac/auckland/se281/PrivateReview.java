@@ -3,7 +3,7 @@ package nz.ac.auckland.se281;
 public class PrivateReview extends Review {
   private String email;
   private boolean resolved;
-  public String response = "-";
+  private String response = "-";
 
   public PrivateReview(Activity activity, String[] options) {
     super(activity, options, 1);

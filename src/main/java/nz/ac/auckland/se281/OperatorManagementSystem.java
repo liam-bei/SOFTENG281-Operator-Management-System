@@ -278,23 +278,28 @@ public class OperatorManagementSystem {
 
   public void displayReviews(String activityId) {
     Activity activity;
-
     ArrayList<Review> searchResults = new ArrayList<>();
+    // iterate through all operators and their activities to find the one with the given id
     for (Operator op : operators) {
       for (Activity act : op.getActivities()) {
         if (act.getId().equals(activityId)) {
           activity = act;
-          searchResults = act.getReviews();
-          if (searchResults.size() == 0) {
+          searchResults = act.getReviews(); // get the reviews for the activity with the given id
+          if (searchResults.size()
+              == 0) { // if there are no reviews, print correctly formatted message
             MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", activity.getName());
             return;
-          } else if (searchResults.size() == 1) {
+          } else if (searchResults.size()
+              == 1) { // if there is one review, print correctly formatted (singular) message
             MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", activity.getName());
           } else {
-            MessageCli.REVIEWS_FOUND.printMessage(
-                "are", Integer.toString(searchResults.size()), "s", activity.getName());
+            MessageCli.REVIEWS_FOUND
+                .printMessage( // if there are multiple reviews, print correctly formatted (plural)
+                    // message
+                    "are", Integer.toString(searchResults.size()), "s", activity.getName());
           }
           for (Review review : searchResults) {
+            // if the review is a public review, print details and if it is endorsed
             if (review instanceof PublicReview) {
               if (review.isAnonymous()) {
                 MessageCli.REVIEW_ENTRY_HEADER.printMessage(
@@ -315,7 +320,10 @@ public class OperatorManagementSystem {
               if (review.isEndorsed()) {
                 MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
               }
-            } else if (review instanceof PrivateReview) {
+            } else if (review
+                instanceof
+                PrivateReview) { // if the review is a private review, print details, if it is
+              // resolved or requires follow-up and the response if applicable
               MessageCli.REVIEW_ENTRY_HEADER.printMessage(
                   Integer.toString(review.getRating()),
                   "5",
@@ -329,7 +337,10 @@ public class OperatorManagementSystem {
                 MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(review.getEmail());
               }
 
-            } else if (review instanceof ExpertReview) {
+            } else if (review
+                instanceof
+                ExpertReview) { // if the review is an expert review, print details, if it is
+              // recommended and images
               MessageCli.REVIEW_ENTRY_HEADER.printMessage(
                   Integer.toString(review.getRating()),
                   "5",
@@ -424,13 +435,16 @@ public class OperatorManagementSystem {
   }
 
   public void displayTopActivities() {
+    // iterate through all locations to find the top activity in each location
     for (Location loc : Location.values()) {
       Double topRating = 0.0;
       Activity topActivity = null;
-      for (Operator op : operators) {
+      for (Operator op :
+          operators) { // iterate through operators to find ones in the given location
         if (op.getLocation() != loc) {
           continue;
         }
+        // iterate through activities of given operator to find the one with the highest rating
         for (Activity act : op.getActivities()) {
           double averageRating = 0;
           if (act.getReviews().size() > 0) {
@@ -443,12 +457,14 @@ public class OperatorManagementSystem {
             }
             averageRating /= act.getReviews().size();
           }
+          // check if the average rating is the highest so far
           if (averageRating > topRating) {
             topRating = averageRating;
             topActivity = act;
           }
         }
       }
+      // if the top rating is still 0.0, there are no reviewed activities in this location
       if (topRating == 0.0) {
         MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(loc.getFullName());
         continue;
